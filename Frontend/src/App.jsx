@@ -32,7 +32,10 @@ function App() {
     setLoading(true)
     setReview(null)
     try {
-      const response = await axios.post('http://localhost:5000/ai/get-review', { code })
+      const response = await axios.post(
+  'https://code-review-backend-ldf6.onrender.com/ai/get-review',
+  { code }
+)
       // Backend ab { stats: {...}, review: {...} } return karta hai
       setReview(response.data)
     } catch (e) {
